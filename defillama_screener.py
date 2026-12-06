@@ -56,7 +56,7 @@ def fetch_json(
         resp = SESSION.get(url, params=params, headers=headers, timeout=45)
         if resp.status_code == 200:
             return resp.json()
-        if allow_404 and resp.status_code == 404:
+        if allow_404 and resp.status_code in (400, 404):
             return None
         if resp.status_code in (429, 500, 502, 503, 504):
             wait = 2 ** (attempt + 1)
